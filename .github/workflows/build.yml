@@ -1,34 +1,42 @@
-name: Build
+name: Build EcoMenus
+
 on:
-  pull_request:
-    types: [opened, synchronize, reopened]
-    paths:
-      - '**/*.kt'
-      - '**/*.kts'
   push:
-    branches:
-      - master
-    paths:
-      - '**/*.kt'
-      - '**/*.kts'
-  workflow_dispatch:
-concurrency:
-  group: ${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: true
+    branches: [ "master", "main" ]
+  pull_request:
+    branches: [ "master", "main" ]
+
 jobs:
   build:
     runs-on: ubuntu-latest
-    permissions:
-      contents: read
+
     steps:
-      - name: Checkout
+      - name: Checkout Repository
         uses: actions/checkout@v4
-      - name: Set up JDK 25
+        with:
+          submodules: recursive
+
+      - name: Set up Java 21 JDK
         uses: actions/setup-java@v4
         with:
+          java-version: '21'
           distribution: 'temurin'
-          java-version: '25'
+
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v4
-      - name: Build
-        run: ./gradlew build --full-stacktrace
+
+      - name: Grant Execute Permission for Gradlew
+        run: chmod +x gradlew
+
+      - name: Build Plugin JAR
+        run: ./gradlew build shadowJar
+
+      - name: Upload Downloadable Plugin Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: EcoMenus-Plugin-Build
+          path: |
+            build/libs/*.jar
+            core-plugin/build/libs/*.jar
+            eco-core/core-plugin/build/libs/*.jar
+          if-no-files-found: warn
