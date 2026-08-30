@@ -29,14 +29,11 @@ jobs:
         run: chmod +x gradlew
 
       - name: Build Full Shaded Plugin JAR
-        run: ./gradlew build libreforgeJar
+        run: ./gradlew shadowJar
 
       - name: Upload Downloadable Plugin Artifact
         uses: actions/upload-artifact@v4
         with:
           name: EcoMenus-Plugin-Build
-          path: |
-            build/libs/*.jar
-            core-plugin/build/libs/*.jar
-            eco-core/core-plugin/build/libs/*.jar
+          path: build/libs/*-all.jar
           if-no-files-found: error

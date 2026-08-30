@@ -1,4 +1,4 @@
-﻿import org.jetbrains.kotlin.gradle.dsl.JvmTarget
+import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 
 plugins {
     kotlin("jvm") version "2.3.0"
@@ -19,6 +19,7 @@ base {
 }
 
 dependencies {
+    implementation("com.willfp:libreforge:$libreforgeVersion")
     project.project(project(":eco-core").path).subprojects {
         implementation(this)
     }
