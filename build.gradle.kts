@@ -19,7 +19,6 @@ base {
 }
 
 dependencies {
-    implementation("com.willfp:libreforge:$libreforgeVersion")
     project.project(project(":eco-core").path).subprojects {
         implementation(this)
     }
